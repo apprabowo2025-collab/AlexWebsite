@@ -7,6 +7,7 @@
 const en = {
   meta: {
     title: 'Alex Haak — Touring musician, Producer, Writer, Coach',
+    description: 'Touring musician, producer, songwriter and coach. Live performance, music production, songwriting, workshops and artist business coaching.',
   },
 
   nav: {
@@ -45,9 +46,9 @@ const en = {
         note: 'On stage with One Revolution Reggae Band, UK tour.',
       },
       {
-        image: '/images/tour-photo.webp',
-        alt: 'On stage at the Evenings Are For Falling In Love tour, under blue stage light',
-        position: '50% 12%',
+        image: '/images/tour-keys.webp',
+        alt: 'Alex Haak playing keys on stage at the Evenings Are For Falling In Love tour, under blue stage light',
+        position: '60% 30%',
         label: 'Evenings Are For Falling In Love tour',
         feature: 'Live in Amsterdam & Rotterdam',
         note: 'On stage in Amsterdam and Rotterdam — live dates below.',
@@ -85,8 +86,8 @@ const en = {
         title: 'Touring & live',
         type: 'Freelance musician',
         description: 'Live performance, rehearsals and live arrangements for artists and bands on tour, from the UK to the Netherlands.',
-        image: '/images/tour-photo.webp',
-        position: '50% 15%',
+        image: '/images/tour-keys.webp',
+        position: '60% 30%',
         link: '#live',
         linkLabel: 'See live dates',
       },
@@ -179,6 +180,22 @@ const en = {
     kicker: '02 — Coaching',
     intro: 'Practical guidance for emerging artists: positioning, release planning, live strategy, content direction, bios and proposals.',
     cta: 'Enquire about coaching',
+    // Pre-filled email that opens when the button is clicked
+    email: {
+      subject: 'Coaching enquiry',
+      body: [
+        'Hi Alex,',
+        '',
+        "I'm interested in artist business coaching.",
+        '',
+        'Name / artist name:',
+        'Links to my music:',
+        'What I would like help with (positioning, release planning, funding proposals, business basics):',
+        'Timeline or deadline:',
+        '',
+        'Best,',
+      ],
+    },
     items: [
       { title: 'Artist Positioning', text: 'Clarify identity, audience, story and creative direction.' },
       { title: 'Release Planning', text: 'Plan singles, campaigns, timelines, assets and rollout strategy.' },
@@ -192,6 +209,23 @@ const en = {
     title: ['Teach the', 'Craft.'],
     intro: 'Workshops and learning programmes for individuals, schools, youth programmes, arts organisations and community groups.',
     cta: 'Book a workshop',
+    // Pre-filled email that opens when the button is clicked
+    email: {
+      subject: 'Workshop booking enquiry',
+      body: [
+        'Hi Alex,',
+        '',
+        "I'd like to book a workshop.",
+        '',
+        'Organisation / school:',
+        'Type of workshop (songwriting, production, performance, other):',
+        'Group size and age range:',
+        'Preferred dates:',
+        'Location:',
+        '',
+        'Best,',
+      ],
+    },
     items: [
       { title: 'Songwriting Workshops', text: 'Lyrics, melody, structure, storytelling and creative confidence.' },
       { title: 'Production Lessons', text: 'Demos, arrangement, recording and production workflow.' },
@@ -204,6 +238,23 @@ const en = {
     kicker: '04 — Contact',
     title: ['Let’s build something ', 'in music.', ''],
     body: 'Writing, production, teaching, funding proposals, artist business coaching, collaborations or music-related projects.',
+    // Pre-filled email for the "Work with me" button
+    email: {
+      subject: 'Working together',
+      body: [
+        'Hi Alex,',
+        '',
+        "I'd like to work with you.",
+        '',
+        'Name / artist or organisation:',
+        'What it is about (live / touring, production, songwriting, coaching, workshop, other):',
+        'Short description of the project:',
+        'Timeline or dates:',
+        'Links (music, website, socials):',
+        '',
+        'Best,',
+      ],
+    },
   },
 
   footer: {
@@ -214,6 +265,7 @@ const en = {
 const nl = {
   meta: {
     title: 'Alex Haak — Tourmuzikant, Producer, Schrijver, Coach',
+    description: 'Tourmuzikant, producer, songwriter en coach. Liveoptredens, muziekproductie, songwriting, workshops en businesscoaching voor artiesten.',
   },
 
   nav: {
@@ -251,9 +303,9 @@ const nl = {
         note: 'Op het podium met One Revolution Reggae Band, tijdens de UK-tour.',
       },
       {
-        image: '/images/tour-photo.webp',
-        alt: 'Op het podium tijdens de Evenings Are For Falling In Love-tour, in blauw podiumlicht',
-        position: '50% 12%',
+        image: '/images/tour-keys.webp',
+        alt: 'Alex Haak speelt keys op het podium tijdens de Evenings Are For Falling In Love-tour, in blauw podiumlicht',
+        position: '60% 30%',
         label: 'Evenings Are For Falling In Love-tour',
         feature: 'Live in Amsterdam & Rotterdam',
         note: 'Op het podium in Amsterdam en Rotterdam — speeldata hieronder.',
@@ -290,8 +342,8 @@ const nl = {
         title: 'Touren & live',
         type: 'Freelance muzikant',
         description: 'Liveoptredens, repetities en live-arrangementen voor artiesten en bands op tour, van het Verenigd Koninkrijk tot Nederland.',
-        image: '/images/tour-photo.webp',
-        position: '50% 15%',
+        image: '/images/tour-keys.webp',
+        position: '60% 30%',
         link: '#live',
         linkLabel: 'Bekijk de speeldata',
       },
@@ -383,6 +435,21 @@ const nl = {
     kicker: '02 — Coaching',
     intro: 'Praktische begeleiding voor opkomende artiesten: positionering, releaseplanning, livestrategie, contentrichting, bio’s en voorstellen.',
     cta: 'Vraag naar coaching',
+    email: {
+      subject: 'Aanvraag coaching',
+      body: [
+        'Hoi Alex,',
+        '',
+        'Ik heb interesse in coaching voor artiesten.',
+        '',
+        'Naam / artiestennaam:',
+        'Links naar mijn muziek:',
+        'Waar ik hulp bij zoek (positionering, releaseplanning, subsidieaanvragen, muziekbusiness):',
+        'Planning of deadline:',
+        '',
+        'Groet,',
+      ],
+    },
     items: [
       { title: 'Positionering', text: 'Maak je identiteit, publiek, verhaal en creatieve richting helder.' },
       { title: 'Releaseplanning', text: 'Plan singles, campagnes, tijdlijnen, materiaal en de uitrol.' },
@@ -396,6 +463,22 @@ const nl = {
     title: ['Leer het', 'Vak.'],
     intro: 'Workshops en leerprogramma’s voor individuen, scholen, jongerenprogramma’s, kunstorganisaties en buurtgroepen.',
     cta: 'Boek een workshop',
+    email: {
+      subject: 'Aanvraag workshop',
+      body: [
+        'Hoi Alex,',
+        '',
+        'Ik wil graag een workshop boeken.',
+        '',
+        'Organisatie / school:',
+        'Soort workshop (songwriting, productie, podium, anders):',
+        'Groepsgrootte en leeftijd:',
+        'Voorkeursdata:',
+        'Locatie:',
+        '',
+        'Groet,',
+      ],
+    },
     items: [
       { title: 'Songwritingworkshops', text: 'Teksten, melodie, structuur, verhalen vertellen en creatief zelfvertrouwen.' },
       { title: 'Productielessen', text: 'Demo’s, arrangement, opnemen en een productieworkflow.' },
@@ -408,6 +491,22 @@ const nl = {
     kicker: '04 — Contact',
     title: ['Laten we samen iets bouwen ', 'in muziek.', ''],
     body: 'Schrijven, produceren, lesgeven, subsidieaanvragen, businesscoaching voor artiesten, samenwerkingen of andere muziekprojecten.',
+    email: {
+      subject: 'Samenwerken',
+      body: [
+        'Hoi Alex,',
+        '',
+        'Ik wil graag met je samenwerken.',
+        '',
+        'Naam / artiest of organisatie:',
+        'Waar het om gaat (live / tour, productie, songwriting, coaching, workshop, anders):',
+        'Korte omschrijving van het project:',
+        'Planning of data:',
+        'Links (muziek, website, socials):',
+        '',
+        'Groet,',
+      ],
+    },
   },
 
   footer: {

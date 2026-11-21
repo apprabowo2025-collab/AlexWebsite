@@ -6,6 +6,13 @@ import GlassHeader from '../components/home/GlassHeader.vue'
 import ProductionsGrid from '../components/home/ProductionsGrid.vue'
 import '../assets/css/magazine-home.css'
 
+// Opens the visitor's mail app with a pre-written draft (subject + body) to Alex.
+function mailtoDraft(draft) {
+  const subject = encodeURIComponent(draft.subject)
+  const body = encodeURIComponent(draft.body.join('\n'))
+  return `mailto:${contact.email}?subject=${subject}&body=${body}`
+}
+
 // Turns 1 into "01"
 function pad(value) {
   return String(value).padStart(2, '0')
@@ -381,7 +388,7 @@ onBeforeUnmount(stopTimer)
               <p>{{ item.text }}</p>
             </li>
           </ol>
-          <a class="mag-btn coach-cta" href="#contact">{{ t.coaching.cta }}</a>
+          <a class="mag-btn coach-cta" :href="mailtoDraft(t.coaching.email)">{{ t.coaching.cta }}</a>
         </div>
       </section>
 
@@ -393,7 +400,7 @@ onBeforeUnmount(stopTimer)
               <p class="kicker">{{ t.education.kicker }}</p>
               <h2 class="glow-title">{{ t.education.title[0] }}<br />{{ t.education.title[1] }}</h2>
               <p class="glow-text">{{ t.education.intro }}</p>
-              <a class="mag-btn" href="#contact">{{ t.education.cta }}</a>
+              <a class="mag-btn" :href="mailtoDraft(t.education.email)">{{ t.education.cta }}</a>
             </div>
             <ul class="glow-list">
               <li v-for="(item, index) in t.education.items" :key="index">
@@ -412,7 +419,7 @@ onBeforeUnmount(stopTimer)
           <p class="kicker">{{ t.contact.kicker }}</p>
           <h2 class="cta-title">{{ t.contact.title[0] }}<em>{{ t.contact.title[1] }}</em>{{ t.contact.title[2] }}</h2>
           <p class="cta-body">{{ t.contact.body }}</p>
-          <a class="mag-btn mag-btn-cream mag-btn-lg" :href="`mailto:${contact.email}`">{{ t.nav.workWithMe }}</a>
+          <a class="mag-btn mag-btn-cream mag-btn-lg" :href="mailtoDraft(t.contact.email)">{{ t.nav.workWithMe }}</a>
           <div class="cta-links">
             <a
               v-for="link in contact.links"

@@ -15,7 +15,22 @@
   --blush: #f5e9e7;
   --serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --display: 'Gloock', 'Bodoni Moda', Georgia, serif;
+
+  /* Type system: two families, one size scale, two weights.
+     Display = Bodoni capitals · Heading = Bodoni · Label = Inter capitals · Body/Small = Inter */
+  --fs-display: clamp(2.4rem, 5.6vw, 4.8rem);
+  --fs-display-sm: clamp(2rem, 4vw, 3.4rem);
+  --fs-h2: clamp(1.6rem, 3vw, 2.4rem);
+  --fs-num: clamp(2rem, 3.4vw, 2.6rem);
+  --fs-h3: clamp(1.25rem, 2vw, 1.5rem);
+  --fs-h4: 1.125rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.75rem;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --track-label: 0.16em;
+  --track-display: -0.02em;
 
   position: relative;
   min-height: 100vh;
@@ -70,9 +85,9 @@
 
 .kicker {
   margin-bottom: 12px !important;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -87,9 +102,9 @@
   border: 1px solid var(--black);
   border-radius: 999px;
   font-family: var(--sans);
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
   cursor: pointer;
   transition:
@@ -113,13 +128,13 @@
 .mag-btn-sm {
   min-height: 44px;
   padding: 0 20px;
-  font-size: 0.68rem;
+  font-size: var(--fs-label);
 }
 
 .mag-btn-lg {
   min-height: 58px;
   padding: 0 40px;
-  font-size: 0.82rem;
+  font-size: var(--fs-label);
 }
 
 .mag-btn-cream {
@@ -134,8 +149,6 @@
   border-color: var(--ink);
   background: var(--white);
   color: var(--ink);
-  font-size: 0.74rem;
-  letter-spacing: 0.14em;
 }
 
 .glass-btn:hover {
@@ -149,9 +162,9 @@
   display: inline-flex;
   gap: 6px;
   padding: 10px 0 3px;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -250,9 +263,8 @@
   padding: 8px 14px;
   border-radius: 999px;
   color: rgba(255, 255, 255, 0.72);
-  font-size: 0.8rem;
+  font-size: var(--fs-small);
   font-weight: 500;
-  letter-spacing: 0.04em;
   transition:
     background-color 200ms ease,
     color 200ms ease;
@@ -430,9 +442,9 @@
   top: 50%;
   left: 97.6%;
   color: var(--paper);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.32em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
   white-space: nowrap;
   transform: translate(-50%, -50%) rotate(90deg);
@@ -470,15 +482,15 @@
   top: calc(var(--top) + var(--fs) * 1.86 + 8px);
   right: 23vw;
   z-index: 4;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
   text-align: right;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
 }
 
 .cover-ft em {
-  font-family: var(--serif);
-  font-size: 1.35rem;
-  font-weight: 500;
+  font-style: normal;
 }
 
 .cover-ft-link {
@@ -488,9 +500,10 @@
   padding-bottom: 2px;
   border-bottom: 1px solid currentColor;
   color: var(--red) !important;
-  font-size: 0.64rem;
-  letter-spacing: 0.18em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
+  font-weight: var(--fw-medium);
 }
 
 .cover-stage {
@@ -594,13 +607,14 @@
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.5);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
   box-shadow: inset 0 1px 0 #fff;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  white-space: nowrap;
 }
 
 .dot-live {
@@ -624,19 +638,18 @@
 .cover-body {
   margin-top: 16px !important;
   color: var(--ink-soft);
-  font-size: 0.92rem;
+  font-size: var(--fs-small);
 }
 
 .cover-booking {
   margin-top: 10px !important;
-  font-size: 0.88rem;
+  font-size: var(--fs-small);
   font-weight: 500;
 }
 
 .cover-booking em {
   color: var(--red);
-  font-family: var(--serif);
-  font-size: 1.1rem;
+  font-style: normal;
 }
 
 .cover-actions {
@@ -673,7 +686,7 @@
 
 .thumb-no {
   font-family: var(--serif);
-  font-size: 1.15rem;
+  font-size: var(--fs-h4);
   font-weight: 500;
 }
 
@@ -715,7 +728,7 @@
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.7);
   color: var(--ink);
-  font-size: 0.76rem;
+  font-size: var(--fs-small);
   line-height: 1.45;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -801,10 +814,10 @@
 
 .edit-title {
   font-family: var(--serif);
-  font-size: clamp(2.4rem, 6vw, 5.2rem);
+  font-size: var(--fs-display);
   font-weight: 500;
   line-height: 0.95;
-  letter-spacing: -0.035em;
+  letter-spacing: var(--track-display);
   text-transform: uppercase;
 }
 
@@ -830,10 +843,10 @@
 
 .about-title {
   font-family: var(--serif);
-  font-size: clamp(2rem, 4.2vw, 3.6rem);
+  font-size: var(--fs-display-sm);
   font-weight: 500;
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--track-display);
 }
 
 .about-title em {
@@ -861,7 +874,7 @@
   margin-top: 8px !important;
   color: var(--ink);
   font-family: var(--serif);
-  font-size: 1.5rem;
+  font-size: var(--fs-h3);
   font-style: italic;
 }
 
@@ -940,16 +953,16 @@
   z-index: 1;
   color: var(--paper);
   font-family: var(--serif);
-  font-size: 2.6rem;
+  font-size: var(--fs-num);
   line-height: 1;
 }
 
 .music-placeholder {
   margin-left: auto;
   color: rgba(245, 236, 226, 0.6);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -964,7 +977,7 @@
 .music-copy h3 {
   margin-bottom: 8px;
   font-family: var(--serif);
-  font-size: 1.8rem;
+  font-size: var(--fs-h3);
   font-weight: 500;
   line-height: 1.1;
 }
@@ -972,7 +985,7 @@
 .music-copy p:not(.kicker) {
   margin-bottom: 16px;
   color: rgba(245, 236, 226, 0.75);
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
 }
 
 .music-copy .line-link:hover {
@@ -989,10 +1002,11 @@
 .credits-title {
   margin-bottom: 20px;
   font-family: var(--serif);
-  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-size: var(--fs-display-sm);
   font-weight: 500;
   line-height: 0.95;
   text-transform: uppercase;
+  letter-spacing: var(--track-display);
 }
 
 .credits-title em {
@@ -1023,13 +1037,12 @@
 .credit-year {
   color: var(--pink);
   font-family: var(--serif);
-  font-size: 1.6rem;
-  font-style: italic;
+  font-size: var(--fs-h3);
 }
 
 .credits-list h4 {
   font-family: var(--serif);
-  font-size: 1.45rem;
+  font-size: var(--fs-h3);
   font-weight: 500;
   line-height: 1.2;
 }
@@ -1037,15 +1050,15 @@
 .credit-role {
   margin: 4px 0 6px !important;
   color: rgba(245, 236, 226, 0.6);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
 .credits-list p:not(.credit-role) {
   color: rgba(245, 236, 226, 0.75);
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
 }
 
 /* 4b. Live: tour dates */
@@ -1073,9 +1086,9 @@
 .show-labels {
   padding: 0 12px 12px;
   color: var(--ink-soft);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -1110,12 +1123,11 @@
   font-size: clamp(3rem, 6vw, 4.6rem);
   font-weight: 500;
   line-height: 0.85;
-  letter-spacing: -0.03em;
+  letter-spacing: var(--track-display);
 }
 
 .show-month {
-  font-size: 1.4rem;
-  font-style: italic;
+  font-size: var(--fs-h3);
 }
 
 .show-place,
@@ -1131,10 +1143,10 @@
   align-items: center;
   gap: 12px;
   font-family: var(--serif);
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-size: var(--fs-h2);
   font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--track-display);
   text-transform: uppercase;
 }
 
@@ -1144,31 +1156,27 @@
   background: var(--red);
   color: var(--paper);
   font-family: var(--sans);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--track-label);
 }
 
 .show-meta {
   color: var(--ink-soft);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
 .show-meta em {
-  font-family: var(--serif);
-  font-size: 0.95rem;
-  letter-spacing: 0;
-  text-transform: none;
+  font-style: normal;
 }
 
 .show-with strong {
   font-family: var(--serif);
-  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  font-size: var(--fs-h3);
   font-weight: 500;
-  font-style: italic;
   line-height: 1.05;
 }
 
@@ -1176,9 +1184,9 @@
 .show-label-inline {
   display: none;
   color: var(--ink-soft);
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -1191,9 +1199,9 @@
   padding: 0 18px;
   border: 1px solid var(--ink);
   border-radius: 999px;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
   white-space: nowrap;
   transition:
@@ -1219,8 +1227,7 @@ a.show-action:hover {
   border-bottom: 1px solid rgba(23, 20, 20, 0.18);
   color: var(--ink-soft);
   font-family: var(--serif);
-  font-size: 1.3rem;
-  font-style: italic;
+  font-size: var(--fs-h3);
 }
 
 .magazine .show-past-kicker {
@@ -1242,15 +1249,15 @@ a.show-action:hover {
 }
 
 .show-list.is-past .show-month {
-  font-size: 1rem;
+  font-size: var(--fs-h4);
 }
 
 .show-list.is-past .show-venue {
-  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-size: var(--fs-h3);
 }
 
 .show-list.is-past .show-with strong {
-  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  font-size: var(--fs-h4);
 }
 
 /* Phones: date on the left, location / touring with / tickets stacked beside it */
@@ -1311,16 +1318,16 @@ a.show-action:hover {
 
 .prod-stats dd {
   font-family: var(--serif);
-  font-size: 2rem;
+  font-size: var(--fs-num);
   font-weight: 500;
   line-height: 1;
 }
 
 .prod-stats dt {
   color: rgba(245, 236, 226, 0.6);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -1383,8 +1390,7 @@ a.show-action:hover {
   left: 14px;
   color: var(--paper);
   font-family: var(--serif);
-  font-size: 1.1rem;
-  font-style: italic;
+  font-size: var(--fs-h4);
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
   pointer-events: none;
 }
@@ -1392,11 +1398,11 @@ a.show-action:hover {
 .prod-tile.is-feature .prod-no {
   top: 16px;
   left: 20px;
-  font-size: 2.6rem;
-  font-style: normal;
+  font-size: var(--fs-num);
 }
 
 .prod-count {
+  font-family: var(--sans);
   position: absolute;
   top: 12px;
   right: 12px;
@@ -1406,9 +1412,9 @@ a.show-action:hover {
   background: rgba(14, 12, 12, 0.72);
   backdrop-filter: blur(6px);
   color: var(--paper);
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
   cursor: pointer;
   transition: background-color 200ms ease;
@@ -1434,15 +1440,15 @@ a.show-action:hover {
 .prod-role {
   margin-bottom: 4px !important;
   color: var(--pink);
-  font-size: 0.56rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
 .prod-title {
   font-family: var(--serif);
-  font-size: 1.05rem;
+  font-size: var(--fs-h4);
   font-weight: 500;
   line-height: 1.15;
 }
@@ -1452,20 +1458,20 @@ a.show-action:hover {
 }
 
 .prod-tile.is-feature .prod-title {
-  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  font-size: var(--fs-h2);
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--track-display);
 }
 
 .prod-artist {
   margin-top: 3px;
   color: rgba(245, 236, 226, 0.75);
-  font-size: 0.74rem;
+  font-size: var(--fs-small);
 }
 
 .prod-tile.is-feature .prod-artist {
   margin-top: 8px;
-  font-size: 0.9rem;
+  font-size: var(--fs-body);
 }
 
 /* Small tiles: text appears on hover or focus (always on touch screens) */
@@ -1568,7 +1574,7 @@ a.show-action:hover {
 
 .prod-foot p {
   color: rgba(245, 236, 226, 0.6);
-  font-size: 0.9rem;
+  font-size: var(--fs-small);
 }
 
 .prod-foot-actions {
@@ -1651,7 +1657,7 @@ a.show-action:hover {
 .prod-dialog h3 {
   margin-bottom: 6px;
   font-family: var(--serif);
-  font-size: 2rem;
+  font-size: var(--fs-h2);
   font-weight: 500;
   line-height: 1;
 }
@@ -1677,12 +1683,11 @@ a.show-action:hover {
 .prod-track-no {
   color: var(--pink);
   font-family: var(--serif);
-  font-style: italic;
 }
 
 .prod-tracks a {
   font-family: var(--serif);
-  font-size: 1.1rem;
+  font-size: var(--fs-h4);
 }
 
 .prod-tracks a:hover {
@@ -1731,10 +1736,6 @@ a.show-action:hover {
 
   .prod-tile.is-feature .prod-art {
     aspect-ratio: 4 / 3;
-  }
-
-  .prod-tile.is-feature .prod-no {
-    font-size: 1.8rem;
   }
 
   .prod-tile.is-feature .prod-play {
@@ -1787,9 +1788,9 @@ a.show-action:hover {
   border-radius: 999px;
   background: var(--red);
   color: var(--paper) !important;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
   transition: background-color 200ms ease;
 }
@@ -1839,20 +1840,20 @@ a.show-action:hover {
   display: block;
   margin-bottom: 40px;
   font-family: var(--serif);
-  font-size: 2.4rem;
+  font-size: var(--fs-num);
   line-height: 1;
 }
 
 .coach-card h3 {
   margin-bottom: 8px;
   font-family: var(--serif);
-  font-size: 1.45rem;
+  font-size: var(--fs-h3);
   font-weight: 500;
 }
 
 .coach-card p {
   color: var(--ink-soft);
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
 }
 
 .coach-cta {
@@ -1887,18 +1888,19 @@ a.show-action:hover {
 
 .glow-title {
   margin-top: 14px;
-  font-family: var(--display);
-  font-size: clamp(2.6rem, 6.4vw, 6rem);
-  font-weight: 400;
+  font-family: var(--serif);
+  font-size: var(--fs-display);
+  font-weight: var(--fw-medium);
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--track-display);
+  text-transform: uppercase;
 }
 
 .glow-text {
   max-width: 36ch;
   margin: 24px 0 32px !important;
   color: var(--ink-soft);
-  font-size: 1.05rem;
+  font-size: var(--fs-body);
 }
 
 .glow-list {
@@ -1918,13 +1920,13 @@ a.show-action:hover {
 .glow-list h3 {
   margin-bottom: 6px;
   font-family: var(--serif);
-  font-size: 1.3rem;
+  font-size: var(--fs-h3);
   font-weight: 500;
 }
 
 .glow-list p {
   color: var(--ink-soft);
-  font-size: 0.92rem;
+  font-size: var(--fs-body);
 }
 
 /* 7. Back cover */
@@ -1980,10 +1982,10 @@ a.show-action:hover {
 .cta-title {
   max-width: 16ch;
   font-family: var(--serif);
-  font-size: clamp(2.2rem, 5.4vw, 4.6rem);
+  font-size: var(--fs-display);
   font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: var(--track-display);
   text-transform: uppercase;
 }
 
@@ -1995,7 +1997,7 @@ a.show-action:hover {
 .cta-body {
   max-width: 52ch;
   color: rgba(245, 236, 226, 0.82);
-  font-size: 1.02rem;
+  font-size: var(--fs-body);
 }
 
 .cta-content .mag-btn {
@@ -2022,7 +2024,7 @@ a.show-action:hover {
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
-  font-size: 0.85rem;
+  font-size: var(--fs-small);
   transition: background-color 200ms ease;
 }
 
@@ -2055,16 +2057,16 @@ a.show-action:hover {
   gap: 32px;
   padding-top: 26px;
   border-top: 1px solid rgba(245, 236, 226, 0.18);
-  font-size: 0.8rem;
+  font-size: var(--fs-small);
 }
 
 .footer-nav {
   display: flex;
   flex-wrap: wrap;
   gap: 24px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
@@ -2105,7 +2107,6 @@ a.show-action:hover {
 
   .mag-nav a {
     padding: 12px 14px;
-    font-size: 0.95rem;
   }
 
   /* Cover: everything flows top to bottom instead of being placed */
@@ -2229,6 +2230,13 @@ a.show-action:hover {
 /* ---------- Phones ---------- */
 
 @media (max-width: 760px) {
+  /* Keep the role chip on one line on narrow phones */
+  .issue-chip {
+    gap: 6px;
+    padding-inline: 10px;
+    letter-spacing: 0.08em;
+  }
+
   /* Tighter rhythm: less dead space between sections */
   .zone {
     padding: 64px 0;
@@ -2243,37 +2251,7 @@ a.show-action:hover {
     padding-bottom: 20px;
   }
 
-  .edit-title {
-    font-size: clamp(2.3rem, 11vw, 3rem);
-  }
-
   /* Small labels: nothing under 12px on a phone */
-  .kicker,
-  .issue-chip,
-  .next-stop,
-  .credit-role,
-  .show-city,
-  .footer-nav {
-    font-size: 0.75rem;
-  }
-
-  .line-link,
-  .mag-btn,
-  .glass-btn {
-    font-size: 0.78rem;
-  }
-
-  .mag-header .mag-btn-sm {
-    font-size: 0.75rem;
-  }
-
-  .show-action {
-    font-size: 0.75rem;
-  }
-
-  .show-next {
-    font-size: 0.75rem;
-  }
 
   .mag-logo {
     display: inline-flex;
@@ -2331,14 +2309,6 @@ a.show-action:hover {
     padding: 4px 20px 18px;
   }
 
-  .music-copy h3 {
-    font-size: 1.5rem;
-  }
-
-  .music-no {
-    font-size: 2.1rem;
-  }
-
   .credits {
     gap: 28px;
     margin-top: 64px;
@@ -2348,14 +2318,6 @@ a.show-action:hover {
     grid-template-columns: minmax(0, 1fr);
     gap: 2px;
     padding: 20px 0;
-  }
-
-  .credit-year {
-    font-size: 1.3rem;
-  }
-
-  .credits-list h4 {
-    font-size: 1.25rem;
   }
 
   /* Coaching: compact numbered rows instead of tall cards */
@@ -2375,16 +2337,13 @@ a.show-action:hover {
   .coach-no {
     grid-row: span 2;
     margin: 0;
-    font-size: 1.9rem;
   }
 
   .coach-card h3 {
     margin-bottom: 2px;
-    font-size: 1.2rem;
   }
 
   .coach-card p {
-    font-size: 0.9rem;
     line-height: 1.5;
   }
 
@@ -2425,10 +2384,6 @@ a.show-action:hover {
     box-shadow: none;
   }
 
-  .glow-list h3 {
-    font-size: 1.2rem;
-  }
-
   /* Contact and footer */
   .zone-red {
     padding: 80px 0;
@@ -2436,10 +2391,6 @@ a.show-action:hover {
 
   .cta-content .mag-btn {
     width: 100%;
-  }
-
-  .cta-pill {
-    font-size: 0.9rem;
   }
 
   .mag-footer {

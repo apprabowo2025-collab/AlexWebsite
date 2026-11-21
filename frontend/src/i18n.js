@@ -37,8 +37,9 @@ export const t = computed(() => content[locale.value])
 // The locale used to write dates, e.g. "20 nov" in Dutch
 export const dateLocale = computed(() => languages.find((lang) => lang.code === locale.value).dateLocale)
 
-// Keep <html lang> and the browser tab title in step with the chosen language
+// Keep <html lang>, the tab title and the meta description in step with the chosen language
 watchEffect(() => {
   document.documentElement.lang = locale.value
   document.title = t.value.meta.title
+  document.querySelector('meta[name="description"]')?.setAttribute('content', t.value.meta.description)
 })
